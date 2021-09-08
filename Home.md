@@ -1,12 +1,11 @@
-# Feature Engineering ICE 1
-
+# Feature Engineering 
+## ICE 1
 ## Team Members
    - Soumya Bhandari
    - Divya Geethanjali
    - Amaanullah Shareef
    - Syed Araib Karim
    - Shabab Al Gamdi
-
 
 ## Code
 
@@ -24,7 +23,7 @@
 
 `import requests`
 
-`#Creating the function to scrap the web page.`
+### Creating the function to scrap the web page.
 `def scrapWebPage(url, articleType):                  `
   `response = requests.get(url)`
 
@@ -45,7 +44,7 @@
     `return data`
 
 
-
+### Webpages used for data collection
 `alllinks = []`
 `alllinks.append(scrapWebPage("https://www.forbes.com/sites/bernardmarr/2020/07/17/5-ways-self-driving-cars-could-make-our-world-and-our-lives-better/?sh=17181db742a3","positive"))`
 `alllinks.append(scrapWebPage("https://www.startupgrind.com/blog/5-reasons-you-should-embrace-self-driving-cars/","positive"))`
@@ -57,7 +56,7 @@
 `alllinks.append(scrapWebPage("https://www.theatlantic.com/technology/archive/2018/12/7-arguments-against-the-autonomous-vehicle-utopia/578638/","negative"))`
 `alllinks.append(scrapWebPage("https://www.motortrend.com/features/self-driving-cars-digital-divide-mobility/","positive"))`
 
-
+### Assigning category to new dataset
 ``import csv  ``
 ``def savingToDataframe(alllinks):``
   ``rows = []``
@@ -76,13 +75,9 @@
 
 `df.head()`
 
-_Output _
-
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/1.PNG)
-
 `df.to_csv('dataset_file.csv', index=False)`
 
-`#Assigning the column name to the dataset`
+### Assigning the column name to the dataset
 
 `import pandas as pd`
 
@@ -94,7 +89,8 @@ _Output _
 
 `df.head(6)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/2.PNG)
+![head](https://imgur.com/a/ntEvglJ)
+![j](https://imgur.com/a/ntEvglJ)
 
 `df.tail(10)`
 
@@ -118,15 +114,13 @@ _Output _
 
 `import altair as alt`
 
-`# Code for hiding seaborn warnings`
-
 `import warnings`
 
 `warnings.filterwarnings("ignore")`
 
 ### Number of articles in each category
 
-`#Creating bar chart from our dataset`
+####  Bar chart
 
 `bars = alt.Chart(df).mark_bar(size=50).encode(`
     `x=alt.X("Category"),`
@@ -151,7 +145,7 @@ _Output _
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/14.PNG)
 
-### Percentage of articles in each category
+#### Percentage of articles in each category
 
 `df['id'] = 1`
 
@@ -183,9 +177,9 @@ _Output _
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/15.PNG)
 
-### News length by catogery
+#### News length by category
 
-`#displot showing the new length of the article`
+#### Displot showing the new length of the article
 
 `plt.figure(figsize=(12.8,6))`
 
@@ -193,7 +187,7 @@ _Output _
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/16.PNG)
 
-`#Calculating the statistics of the articles`
+#### Calculating the statistics of the articles
 
 `df['News_length'].describe()`
 
@@ -242,7 +236,7 @@ _Output :_
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/20.PNG)
 
-## Feature Engineering
+### Feature Engineering
 
 `import pickle`
 
@@ -271,7 +265,7 @@ _Output :_
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/21.PNG)
 
-`#visualizing news sample content`
+### visualizing news sample content
 
 `df.loc[1]['Content']`
 
@@ -279,7 +273,7 @@ _Output :_
  
 2016 has been an exciting year so far for technologies that, until recently, have been confined to the world of science fiction dreams. Whether it’s 3D printing revolutionizing the Healthcare industry or the widespread commercial availability of VR technology, we’re continuing to witness amazing\xa0innovations that even just a few years ago seemed like distant possibilities at best.Another technological advancement causing widespread wonder is self-driving cars. We may not have arrived at a Jetsons-like future of flying automated vehicles just yet, but the self-driving car is getting closer and closer to becoming a widespread, viable method of transportation. And, while many are skeptical about the future of driverless and self-driving cars on the road, there’s actually a good deal of data and research to support the idea that self-driving cars may actually be better for our future.With that in mind, here are five reasons to embrace self-driving cars:It’s tough at first to wrap our min
 
-`#Text and Character Cleaning`
+#### Text and Character Cleaning
 
 `# \r and \n`
 
@@ -299,7 +293,7 @@ _Output :_
 
 `df['Content_Parsed_2'] = df['Content_Parsed_1'].str.lower()`
 
-`#getting rid of punctuation`
+#### getting rid of punctuation
 
 `punctuation_signs = list("?:!.,;")`
 
@@ -310,7 +304,7 @@ _Output :_
 
 `df['Content_Parsed_4'] = df['Content_Parsed_3'].str.replace("'s", "")`
 
-`#Stemming and Lemmatization and `
+#### Stemming and Lemmatization
 
 `# Downloading punkt and wordnet from NLTK`
 
@@ -321,51 +315,38 @@ _Output :_
 `nltk.download('wordnet')`
 
 
-`# Saving the lemmatizer into an object`
+#### Saving the lemmatizer into an object
 
 `wordnet_lemmatizer = WordNetLemmatizer()`
 
 `for row in range(0, nrows):`
     
-    `# Create an empty list containing lemmatized words`
-
     `lemmatized_list = []`
     
-    `# Save the text and its words into an object`
-
     `text = df.loc[row]['Content_Parsed_4']`
 
     `text_words = text.split(" ")`
 
-    `# Iterate through every word to lemmatize`
-
     `for word in text_words:`
         `lemmatized_list.append(wordnet_lemmatizer.lemmatize(word, pos="v"))`
-        
-    `# Join the list`
 
     `lemmatized_text = " ".join(lemmatized_list)`
-    
-    `# Append to the list containing the texts`
 
     `lemmatized_text_list.append(lemmatized_text)`
 
 `df['Content_Parsed_5'] = lemmatized_text_list`
 
-`# Downloading the stop words list`
+#### Downloading the stop words list
 
 `nltk.download('stopwords')`
 
-
-`# Loading the stop words in english`
+#### Loading the stop words in english
 
 `stop_words = list(stopwords.words('english'))`
-
 
 `stop_words[0:10]`
 
 _Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "you're"]
-
 
 `df['Content_Parsed_6'] = df['Content_Parsed_5']`
 
@@ -664,7 +645,7 @@ _Output_ - The test accuracy is 1.00
 `print('Parameters currently in use:\n')`
 `pprint(svc_0.get_params())`
 
-### Seeing best hyperparameters resulting from the Random Search
+### Best hyperparameters resulting from the Random Search
 
 `print("The best hyperparameters from Random Search are:")`
 `print(random_search.best_params_)`
@@ -680,11 +661,11 @@ The mean accuracy of a model with these hyperparameters is:
 0.6666666666666666
 
 
-`# Training accuracy`
+#### Training accuracy
 `print("The training accuracy is: ")`
 `print(accuracy_score(labels_train, best_svc.predict(features_train)))`
 
-_Output _
+#### Output 
 The training accuracy is: 
 1.0
 
@@ -692,7 +673,7 @@ The training accuracy is:
 `print("The test accuracy is: ")`
 `print(accuracy_score(labels_test, svc_pred))`
 
-_Output _
+#### Output 
 The test accuracy is: 
 
 
@@ -724,7 +705,7 @@ The test accuracy is:
 `base_model.fit(features_train, labels_train)`
 `accuracy_score(labels_test, base_model.predict(features_test))`
 
-_Output :_
+#### Output :
 0.5
 
 `best_svc.fit(features_train, labels_train)`
@@ -745,7 +726,7 @@ _Output :_
 
 ![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/31.PNG)
 
-## Best Model Selection
+### Best Model Selection
 
 `path_pickles = ""`
 
