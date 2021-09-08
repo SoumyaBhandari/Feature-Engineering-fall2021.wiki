@@ -89,12 +89,11 @@
 
 `df.head(6)`
 
-![head](https://imgur.com/a/ntEvglJ)
-![j](https://imgur.com/a/ntEvglJ)
+![head](https://i.imgur.com/YcsiFXQ.jpeg)
 
 `df.tail(10)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/3.PNG)
+![tail](https://i.imgur.com/asN3gLD.jpg)
 
 `pip install vega==1.3`
 
@@ -143,7 +142,7 @@
     `title = "Number of articles in each category",`
 `)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/14.PNG)
+![bar](https://i.imgur.com/D0KEgoO.png)
 
 #### Percentage of articles in each category
 
@@ -175,7 +174,7 @@
     `width=700,`
     `title = "% of articles in each category",`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/15.PNG)
+![](https://i.imgur.com/0jWvJsV.png)
 
 #### News length by category
 
@@ -185,7 +184,7 @@
 
 `sns.distplot(df['News_length']).set_title('News length distribution');`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/16.PNG)
+![dist plot](https://i.imgur.com/PHtzp6n.png)
 
 #### Calculating the statistics of the articles
 
@@ -199,7 +198,7 @@
 
 `sns.distplot(df_95['News_length']).set_title('News length distribution');`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/17.PNG)
+![dist](https://i.imgur.com/FIlH1h3.png)
 
 `plt.figure(figsize=(12.8,6))`
 
@@ -218,13 +217,13 @@ _Output :_
 
 `sns.boxplot(data=df, x='Category', y='News_length', width=.5);`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/18.PNG)
+![](https://i.imgur.com/NHFCJLV.png)
 
 `plt.figure(figsize=(12.8,6))`
 
 `sns.boxplot(data=df_95, x='Category', y='News_length');`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/19.PNG)
+![](https://i.imgur.com/PBMqjDF.png)
 
 `with open('News_dataset.pickle', 'wb') as output:`
     `pickle.dump(df, output)`
@@ -234,7 +233,7 @@ _Output :_
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/20.PNG)
+![](https://i.imgur.com/3b2lyLk.jpg)
 
 ### Feature Engineering
 
@@ -263,7 +262,7 @@ _Output :_
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/21.PNG)
+![](https://i.imgur.com/3b2lyLk.jpg)
 
 ### visualizing news sample content
 
@@ -377,17 +376,7 @@ _Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "y
 
 `df.head(1)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/22.PNG)
-
-`list_columns = ["File_Name", "Category", "Complete_Filename", "Content", "Content_Parsed_6"]`
-
-`df = df[list_columns]`
-
-`df = df.rename(columns={'Content_Parsed_6': 'Content_Parsed'})`
-
-`df.head()`
-
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/23.PNG)
+![](https://i.imgur.com/ZGg9Xd9.png)
 
 `# Label coding`
 
@@ -409,7 +398,7 @@ _Output_ ['i', 'me', 'my', 'myself', 'we', 'our', 'ours', 'ourselves', 'you', "y
 
 `df.head()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/24.PNG)
+![](https://i.imgur.com/gnslyJ3.png)
 
 `#Train - test split`
 
@@ -525,9 +514,9 @@ _Output :_
 `with open('tfidf.pickle', 'wb') as output:`
     `pickle.dump(tfidf, output)`
 
-## Model Fitting
+# Model Fitting
 
-#### Random Forest
+## Random Forest
 
 #### First create the base model to tune
 
@@ -559,7 +548,7 @@ _Output :_
 `plt.title('Confusion matrix')`
 `plt.show()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/25.PNG)
+![](https://i.imgur.com/4ah1IPu.png)
 
 `base_model = RandomForestClassifier(random_state = 8)`
 `base_model.fit(features_train, labels_train)`
@@ -567,7 +556,7 @@ _Output :_
 `best_rfc.fit(features_train, labels_train)`
 `accuracy_score(labels_test, best_rfc.predict(features_test))`
 
-![acc](https://i.imgur.com/9pO1Fip.jpg)
+![acc](https://i.imgur.com/1QlUpZ6.jpg)
 
 ## KNN
 `n_neighbors = [1,2,3]`
@@ -604,7 +593,7 @@ _Output_ - The test accuracy is 1.00
 `print("Classification report")`
 `print(classification_report(labels_test,knnc_pred))`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/27.PNG)
+![](https://i.imgur.com/C1npr8b.png)
 
 #### Confusion Matrix
 `aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
@@ -620,7 +609,7 @@ _Output_ - The test accuracy is 1.00
 `plt.title('Confusion matrix')`
 `plt.show()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/26.PNG)
+![](https://i.imgur.com/bY7pmFd.png)
 
 
 `d = {`
@@ -633,7 +622,7 @@ _Output_ - The test accuracy is 1.00
 
 `df_models_knnc`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/28.PNG)
+![](https://i.imgur.com/hOLp8PR.png)
 
 
 ## Support Vector Machine
@@ -669,7 +658,7 @@ The mean accuracy of a model with these hyperparameters is:
 The training accuracy is: 
 1.0
 
-`# Test accuracy`
+#### Test accuracy
 `print("The test accuracy is: ")`
 `print(accuracy_score(labels_test, svc_pred))`
 
@@ -677,14 +666,14 @@ The training accuracy is:
 The test accuracy is: 
 
 
-**### Classification report**
+### Classification report
 
 `print("Classification report")`
 `print(classification_report(labels_test,svc_pred))`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/29.PNG)
+![](https://i.imgur.com/qwF1A6v.png)
 
-**### Confusion Matrix**
+### Confusion Matrix
 
 `aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')`
 `conf_matrix = confusion_matrix(labels_test, svc_pred)`
@@ -699,7 +688,7 @@ The test accuracy is:
 `plt.title('Confusion matrix')`
 `plt.show()`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/30.PNG)
+![](https://i.imgur.com/zLiav92.png)
 
 `base_model = svm.SVC(random_state = 8)`
 `base_model.fit(features_train, labels_train)`
@@ -724,7 +713,7 @@ _Output :_
 
 `df_models_svc`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/31.PNG)
+![](https://i.imgur.com/SWK4Cjq.png)
 
 ### Best Model Selection
 
@@ -751,8 +740,8 @@ _Output :_
 
 `df_summary`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/32.PNG)
+![](https://i.imgur.com/FPxmtzn.png)
 
 `df_summary.sort_values('Test Set Accuracy', ascending=False)`
 
-![](https://github.com/divyageethanjali/FeatureEngineering/blob/main/ICE%201/Images/33.PNG)
+![](https://i.imgur.com/GWrSN0e.png)
