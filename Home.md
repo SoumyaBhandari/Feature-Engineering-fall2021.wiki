@@ -1,11 +1,12 @@
 # Feature Engineering ICE 1
 
 ## Team Members
-
    - Soumya Bhandari
    - Divya Geethanjali
    - Amaanullah Shareef
    - Syed Araib Karim
+   - Shabab Al Gamdi
+
 
 ## Code
 
